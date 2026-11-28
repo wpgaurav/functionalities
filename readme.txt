@@ -3,9 +3,9 @@ Contributors: gauravtiwari
 Donate link: https://gauravtiwari.org/donate/
 Tags: performance, security, seo, redirection, cleanup
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,15 @@ Dynamic Functionalities brings 19 optional WordPress utilities into one dashboar
 
 Every module is independent and starts disabled. Enable the tools you need. Disabled feature modules are not initialized on frontend requests; their settings remain available in the admin dashboard.
 
-Full documentation lives at [functionalities.dev](https://functionalities.dev/), including a [module reference](https://functionalities.dev/modules), a [getting started guide](https://functionalities.dev/docs/getting-started), and a [complete hook reference](https://functionalities.dev/docs/hooks).
+Full documentation lives at [gauravtiwari.org/product/functionalities](https://gauravtiwari.org/product/functionalities/), including a [module reference](https://gauravtiwari.org/product/functionalities/#modules), a [getting started guide](https://gauravtiwari.org/docs/functionalities/getting-started/installation/), and a [complete hook reference](https://gauravtiwari.org/docs/functionalities/developer-reference/hooks/).
+
+= New in 1.7.1 =
+
+* **Fixed the early-translation notice.** On WordPress 6.7 and newer, every admin request logged that `_load_textdomain_just_in_time` was called incorrectly for this plugin whenever a translation was installed for it. The admin dashboard built its module list, translated titles and all, before WordPress was ready to load translations. Module names now resolve when the dashboard renders.
+* **Lighter frontend requests.** Deciding which modules to load no longer builds 38 translated strings on every request.
+* **WordPress 7 workspaces** are rebuilt on DataViews 22.1.0 and bundle the helper packages WordPress does not register, so the workspace loads on WordPress 7.0 through 7.2 instead of waiting on scripts that never arrive.
+* **Workspace placement fix.** The workspace now appears after the page heading rather than part-way into it.
+* Tested up to WordPress 7.2. Settings, data, and hooks are unchanged.
 
 = New in 1.7.0 =
 
@@ -39,13 +47,13 @@ All three new modules are off by default. Weekly Link Health scans are separatel
 
 Choose utilities according to the features your site needs. Check for overlapping behavior before enabling them alongside other plugins:
 
-* [Redirect Manager](https://functionalities.dev/docs/redirect-manager) module handles 301, 302, 307, and 308 redirects with file-based storage (no database bloat)
-* [Login Security](https://functionalities.dev/docs/login-security) module covers login attempt limiting, lockout durations, XML-RPC blocking, and login error hiding
-* [Link Management](https://functionalities.dev/docs/link-management) module automates nofollow, new tab behavior, and exception lists with JSON preset support
-* [Schema Settings](https://functionalities.dev/docs/schema) module adds microdata with itemscope/itemtype support and BreadcrumbList JSON-LD
-* [Header & Footer Snippets](https://functionalities.dev/docs/snippets) module handles GA4 integration and custom code injection
-* [Performance & Cleanup](https://functionalities.dev/docs/performance) module disables emojis, embeds, REST API links, XML-RPC, feeds, Gravatars, heartbeat, and more
-* [SVG Icons](https://functionalities.dev/docs/svg-icons) module lets you upload and insert SVG icons inline in the block editor
+* [Redirect Manager](https://gauravtiwari.org/docs/functionalities/content-and-seo/redirect-manager/) module handles 301, 302, 307, and 308 redirects with file-based storage (no database bloat)
+* [Login Security](https://gauravtiwari.org/docs/functionalities/site-health/login-security/) module covers login attempt limiting, lockout durations, XML-RPC blocking, and login error hiding
+* [Link Management](https://gauravtiwari.org/docs/functionalities/content-and-seo/link-management/) module automates nofollow, new tab behavior, and exception lists with JSON preset support
+* [Schema Settings](https://gauravtiwari.org/docs/functionalities/content-and-seo/schema/) module adds microdata with itemscope/itemtype support and BreadcrumbList JSON-LD
+* [Header & Footer Snippets](https://gauravtiwari.org/docs/functionalities/design-and-editing/snippets/) module handles GA4 integration and custom code injection
+* [Performance & Cleanup](https://gauravtiwari.org/docs/functionalities/performance/cleanup-toggles/) module disables emojis, embeds, REST API links, XML-RPC, feeds, Gravatars, heartbeat, and more
+* [SVG Icons](https://gauravtiwari.org/docs/functionalities/design-and-editing/svg-icons/) module lets you upload and insert SVG icons inline in the block editor
 * Fonts module registers custom font families with @font-face, WOFF2/WOFF, variable font support, and Bricks Builder integration
 * Progressive Web App module makes your site installable with service worker support
 
@@ -53,11 +61,11 @@ Choose utilities according to the features your site needs. Check for overlappin
 
 Additional modules help you manage content and catch changes:
 
-* **[Content Integrity](https://functionalities.dev/docs/content-regression)** — Monitors posts for structural regressions on update: dropped internal links, word count drops, heading structure changes. Catches accidental content loss before it goes live.
-* **[Assumption Detection](https://functionalities.dev/docs/assumption-detection)** — Watches for technical assumptions that silently break: schema collisions from conflicting plugins, duplicate analytics tags, redundant font loading, missing expected elements.
+* **[Content Integrity](https://gauravtiwari.org/docs/functionalities/content-and-seo/content-regression/)** — Monitors posts for structural regressions on update: dropped internal links, word count drops, heading structure changes. Catches accidental content loss before it goes live.
+* **[Assumption Detection](https://gauravtiwari.org/docs/functionalities/site-health/assumption-detection/)** — Watches for technical assumptions that silently break: schema collisions from conflicting plugins, duplicate analytics tags, redundant font loading, missing expected elements.
 * **Components** — Define reusable CSS components as selector + rules pairs. Auto-enqueued site-wide without a page builder or theme dependency.
-* **[Task Manager](https://functionalities.dev/docs/task-manager)** — File-based project management inside WordPress admin. No external service, no database tables, no SaaS subscription.
-* **[Block Cleanup](https://functionalities.dev/docs/block-cleanup)** — Strips wp-block classes from frontend HTML for sites that don't need them. Cleaner markup, smaller DOM.
+* **[Task Manager](https://gauravtiwari.org/docs/functionalities/site-health/task-manager/)** — File-based project management inside WordPress admin. No external service, no database tables, no SaaS subscription.
+* **[Block Cleanup](https://gauravtiwari.org/docs/functionalities/performance/block-cleanup/)** — Strips wp-block classes from frontend HTML for sites that don't need them. Cleaner markup, smaller DOM.
 * **Editor Link Suggestions** — Limits the block editor link autocomplete to specific post types. Stops irrelevant suggestions from cluttering the link picker.
 
 = Performance First =
@@ -72,21 +80,21 @@ Additional modules help you manage content and catch changes:
 = Developer Friendly =
 
 * Clean namespaced codebase: `Functionalities\Features\*`, `Functionalities\Admin\*`
-* All hooks prefixed with `functionalities_` for safe filtering — see the [hook reference](https://functionalities.dev/docs/hooks)
-* Every module exposes filters for customization, documented in the [API reference](https://functionalities.dev/docs/api-reference)
+* All hooks prefixed with `functionalities_` for safe filtering — see the [hook reference](https://gauravtiwari.org/docs/functionalities/developer-reference/hooks/)
+* Every module exposes filters for customization, documented in the [API reference](https://gauravtiwari.org/docs/functionalities/developer-reference/api-reference/)
 * WordPress 7 Abilities API operations, each behind its own capability check
 * PSR-4-like autoloader with zero dependencies
 * GPL-2.0-or-later — fork it, extend it, contribute back
 
 = Documentation & Support =
 
-* [functionalities.dev](https://functionalities.dev/) — Documentation home
-* [Getting started](https://functionalities.dev/docs/getting-started) — Install, enable your first module, and verify it
-* [Module reference](https://functionalities.dev/modules) — What each of the 19 modules does
-* [Dashboard guide](https://functionalities.dev/docs/dashboard) — Working with the module dashboard
-* [Hooks](https://functionalities.dev/docs/hooks) and [API reference](https://functionalities.dev/docs/api-reference) — For developers extending the plugin
-* [FAQ](https://functionalities.dev/faq) — Common questions answered in more depth than this page
-* [Downloads](https://functionalities.dev/download) — Current and previous releases
+* [gauravtiwari.org/product/functionalities](https://gauravtiwari.org/product/functionalities/) — Documentation home
+* [Getting started](https://gauravtiwari.org/docs/functionalities/getting-started/installation/) — Install, enable your first module, and verify it
+* [Module reference](https://gauravtiwari.org/product/functionalities/#modules) — What each of the 19 modules does
+* [Dashboard guide](https://gauravtiwari.org/docs/functionalities/getting-started/dashboard/) — Working with the module dashboard
+* [Hooks](https://gauravtiwari.org/docs/functionalities/developer-reference/hooks/) and [API reference](https://gauravtiwari.org/docs/functionalities/developer-reference/api-reference/) — For developers extending the plugin
+* [FAQ](https://gauravtiwari.org/product/functionalities/#questions) — Common questions answered in more depth than this page
+* [Downloads](https://gauravtiwari.org/product/functionalities/#pricing) — Current and previous releases
 * [Training](https://gauravtiwari.org/portal/course/functionalities-training/lessons) — Step-by-step module walkthroughs
 * [GitHub Issues](https://github.com/wpgaurav/functionalities/issues) — Bug reports and feature requests
 * [WordPress.org Support](https://wordpress.org/support/plugin/functionalities/) — Community support forum
@@ -105,7 +113,7 @@ Additional modules help you manage content and catch changes:
 
 Each module card shows what it does. Click **Configure** to access its settings. Modules you don't enable load no code at all.
 
-For a walkthrough with screenshots, see [Getting started](https://functionalities.dev/docs/getting-started) and the [dashboard guide](https://functionalities.dev/docs/dashboard).
+For a walkthrough with screenshots, see [Getting started](https://gauravtiwari.org/docs/functionalities/getting-started/installation/) and the [dashboard guide](https://gauravtiwari.org/docs/functionalities/getting-started/dashboard/).
 
 == Frequently Asked Questions ==
 
@@ -137,7 +145,7 @@ Meta & Copyright detects supported SEO plugins and adjusts its output. Review sc
 
 In a JSON file, not database tables, so redirects load fast and don't bloat `wp_options` or leave custom tables behind after uninstall.
 
-The file lives in a folder with a randomly generated name under `wp-content/functionalities/`. Version 1.6.3 stores private payloads as guarded `.json.php` files and migrates existing JSON data. A Site Health probe checks the actual anonymous HTTP response and warns if your host exposes the payload. See the [Redirect Manager docs](https://functionalities.dev/docs/redirect-manager).
+The file lives in a folder with a randomly generated name under `wp-content/functionalities/`. Version 1.6.3 stores private payloads as guarded `.json.php` files and migrates existing JSON data. A Site Health probe checks the actual anonymous HTTP response and warns if your host exposes the payload. See the [Redirect Manager docs](https://gauravtiwari.org/docs/functionalities/content-and-seo/redirect-manager/).
 
 = Can I migrate redirects from another plugin? =
 
@@ -145,7 +153,7 @@ Yes. Export your existing redirects to CSV and import them. The importer recogni
 
 = Which WordPress versions does it support? =
 
-WordPress 6.3 and later, on PHP 7.4 and later. Version 1.7.0 is tested on WordPress 7.1. WordPress 7 features, including the Abilities API, DataViews workspaces, block bindings, and Command Palette actions, are feature-detected and remain optional on earlier supported versions.
+WordPress 6.3 and later, on PHP 7.4 and later. Version 1.7.1 is tested on WordPress 7.2. WordPress 7 features, including the Abilities API, DataViews workspaces, block bindings, and Command Palette actions, are feature-detected and remain optional on earlier supported versions.
 
 = Does the plugin send any data anywhere? =
 
@@ -185,6 +193,16 @@ Before uninstalling, go to the Functionalities dashboard and check **"Delete all
 4. Link Health live scan progress and results
 
 == Changelog ==
+
+= 1.7.1 =
+
+* Fixed: The admin dashboard no longer asks for translations before WordPress is ready to load them. On WordPress 6.7 and newer this logged a `_load_textdomain_just_in_time` notice on every admin request on sites with a translation installed for the plugin. Module titles and descriptions now resolve when the dashboard renders.
+* Improved: Deciding which modules to load no longer builds 38 translated strings on every request.
+* Fixed: WordPress 7 workspaces now bundle the two helper packages WordPress 7.0 and 7.1 do not register as scripts. Left unbundled, the workspace waited on script handles that never loaded.
+* Fixed: The WordPress 7 workspace is inserted after the page heading instead of part-way into its header block.
+* Changed: Rebuilt the workspaces on DataViews 22.1.0.
+* Changed: Documentation links now point at gauravtiwari.org, which is where the documentation lives.
+* Compatibility: Tested up to WordPress 7.2. Settings, data, and hooks are unchanged.
 
 = 1.7.0 =
 
@@ -435,6 +453,9 @@ Before uninstalling, go to the Functionalities dashboard and check **"Delete all
 * Added: Assumption Detection module
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Removes the WordPress 6.7+ early-translation notice, fixes the WordPress 7 workspace loading and placement, and tests up to WordPress 7.2. No settings, data, or hooks change.
 
 = 1.6.3 =
 Security and reliability fixes. If you use proxy-header login protection, configure trusted proxy IPs or CIDR ranges before enabling it. Executable snippets require unfiltered_html. Existing private JSON files migrate automatically to guarded storage.

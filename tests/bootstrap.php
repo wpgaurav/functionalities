@@ -645,6 +645,10 @@ if ( $functionalities_wp_dir ) {
 		'/wp-includes/html-api/class-wp-html-tag-processor.php',
 		'/wp-includes/class-wp-block-parser-block.php',
 		'/wp-includes/class-wp-block-parser-frame.php',
+		// WordPress 7.2 rebuilt the block parser on WP_Block_Processor, so
+		// WP_Block_Parser::parse() instantiates it. Load it before the parser.
+		// Older checkouts do not ship it and the file_exists guard skips it.
+		'/wp-includes/class-wp-block-processor.php',
 		'/wp-includes/class-wp-block-parser.php',
 	) as $functionalities_html_file ) {
 		$functionalities_html_path = $functionalities_wp_dir . $functionalities_html_file;

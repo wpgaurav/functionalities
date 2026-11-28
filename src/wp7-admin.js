@@ -593,9 +593,16 @@ function mountWorkspace() {
 	if ( ! target ) {
 		return;
 	}
-	const firstContent =
-		target.querySelector( 'h1' )?.nextElementSibling || target.firstChild;
-	target.insertBefore( host, firstContent );
+	// The page heading sits inside a header block, so climb to the block that
+	// is a direct child of the target and place the workspace right after it.
+	let anchor = target.querySelector( 'h1' );
+	while ( anchor && anchor.parentElement !== target ) {
+		anchor = anchor.parentElement;
+	}
+	target.insertBefore(
+		host,
+		anchor ? anchor.nextSibling : target.firstChild
+	);
 	createRoot( host.querySelector( '[data-functionalities-wp7-root]' ) ).render(
 		<Workspace />
 	);

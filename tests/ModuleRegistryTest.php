@@ -62,6 +62,27 @@ final class ModuleRegistryTest extends TestCase {
 		$this->assertContains( 'site_status_tests', $result['hooks'] );
 	}
 
+	/**
+	 * Nothing may translate before `after_setup_theme`.
+	 *
+	 * WordPress 6.7 reports `_load_textdomain_just_in_time` was called
+	 * incorrectly when a plugin asks for a translation during
+	 * `plugins_loaded`. The admin bootstrap used to build the module list,
+	 * labels included, at that point.
+	 *
+	 * @return void
+	 */
+	public function test_no_translations_run_before_after_setup_theme(): void {
+		foreach ( array( 'frontend', 'admin', 'current-version' ) as $mode ) {
+			$result = $this->run_worker( 'none', $mode );
+			$this->assertSame(
+				array(),
+				$result['early_translations'],
+				$mode . ' request translated strings before after_setup_theme'
+			);
+		}
+	}
+
 	public function test_detector_filter_contract_is_not_used_as_a_master_gate(): void {
 		$result = $this->run_worker( 'none', 'filter-contract' );
 

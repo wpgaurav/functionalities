@@ -61,7 +61,6 @@ class Module_Controller {
 	 * @return void
 	 */
 	public static function init(): void {
-		self::define_modules();
 		self::init_utility_actions();
 		\add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
 		\add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
@@ -81,12 +80,21 @@ class Module_Controller {
 	}
 
 	/**
-	 * Define available modules.
+	 * Return available modules, resolving their labels on first use.
 	 *
-	 * @return void
+	 * Admin init runs at `plugins_loaded`, before `after_setup_theme`, so the
+	 * module list cannot be built there: its titles and descriptions are
+	 * translated, and asking for a translation that early makes WordPress 6.7+
+	 * report `_load_textdomain_just_in_time` was called incorrectly. Every
+	 * caller renders during `admin_menu` or later.
+	 *
+	 * @return array
 	 */
-	private static function define_modules(): void {
-		self::$modules = \Functionalities\Core\Module_Registry::get_admin_modules();
+	private static function modules(): array {
+		if ( array() === self::$modules ) {
+			self::$modules = \Functionalities\Core\Module_Registry::get_admin_modules();
+		}
+		return self::$modules;
 	}
 
 	/**
@@ -119,7 +127,7 @@ class Module_Controller {
 		// Add submenus for top modules.
 		$skip_submenus = array( 'misc', 'assumption-detection', 'login-security', 'block-cleanup' );
 
-		foreach ( self::$modules as $slug => $module ) {
+		foreach ( self::modules() as $slug => $module ) {
 			if ( in_array( $slug, $skip_submenus, true ) ) {
 				continue;
 			}
@@ -248,7 +256,7 @@ class Module_Controller {
 		}
 
 		// If no module or invalid module, show dashboard.
-		if ( empty( $current_module ) || ! isset( self::$modules[ $current_module ] ) ) {
+		if ( empty( $current_module ) || ! isset( self::modules()[ $current_module ] ) ) {
 			self::render_dashboard();
 			return;
 		}
@@ -279,7 +287,7 @@ class Module_Controller {
 
 			<div class="functionalities-modules-grid">
 				<?php
-				foreach ( self::$modules as $slug => $module ) :
+				foreach ( self::modules() as $slug => $module ) :
 					$is_active = self::is_module_enabled( $slug );
 					?>
 					<div class="functionalities-module-card">
@@ -363,7 +371,7 @@ class Module_Controller {
 						/* translators: %1$s: Plugin version number, %2$s: Website link */
 						\esc_html__( 'Dynamic Functionalities v%1$s | Visit %2$s for more information.', 'functionalities' ),
 						\esc_html( FUNCTIONALITIES_VERSION ),
-						'<a href="https://functionalities.dev" target="_blank" rel="noopener">functionalities.dev</a>'
+						'<a href="https://gauravtiwari.org/product/functionalities/" target="_blank" rel="noopener">gauravtiwari.org</a>'
 					);
 					?>
 				</p>
@@ -379,7 +387,8 @@ class Module_Controller {
 	 * @return void
 	 */
 	private static function render_module( $module_slug ): void {
-		$module = self::$modules[ $module_slug ];
+		$modules = self::modules();
+		$module  = $modules[ $module_slug ];
 
 		// Handle custom page modules.
 		if ( ! empty( $module['custom_page'] ) && ! empty( $module['controller'] ) && is_callable( array( $module['controller'], 'render' ) ) ) {

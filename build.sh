@@ -78,6 +78,13 @@ REQUIRED=(
     "includes/core/class-wordpress-7-integration.php"
     "includes/storage/class-data-directory.php"
     "assets/js/wp7-admin.js"
+    # The workspace script reads its dependency list from the asset file and is
+    # unstyled without both stylesheets, so all four ship together.
+    "assets/js/wp7-admin.asset.php"
+    "assets/js/wp7-admin.css"
+    "assets/js/wp7-admin-rtl.css"
+    "assets/js/wp7-dataviews.css"
+    "assets/js/wp7-dataviews-rtl.css"
     "assets/vendor/prism/prism.min.js"
     "assets/blocks/svg-icon/block.json"
 )

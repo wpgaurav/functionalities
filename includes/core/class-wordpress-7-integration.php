@@ -368,10 +368,11 @@ class WordPress_7_Integration {
 	 */
 	public static function ability_get_module_status(): array {
 		$status = array();
+		$labels = Module_Registry::get_labels();
 		foreach ( Module_Registry::get_definitions() as $slug => $definition ) {
 			$status[ $slug ] = array(
-				'title'       => $definition['title'],
-				'description' => $definition['description'],
+				'title'       => isset( $labels[ $slug ]['title'] ) ? $labels[ $slug ]['title'] : $slug,
+				'description' => isset( $labels[ $slug ]['description'] ) ? $labels[ $slug ]['description'] : '',
 				'enabled'     => Module_Registry::is_enabled( $slug ),
 			);
 		}

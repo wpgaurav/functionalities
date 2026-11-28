@@ -12,6 +12,12 @@ define( 'WP_CONTENT_DIR', sys_get_temp_dir() . '/functionalities-registry-worker
 $enabled = isset( $argv[1] ) ? $argv[1] : 'none';
 $mode    = isset( $argv[2] ) ? $argv[2] : 'frontend';
 $hooks   = array();
+
+// WordPress 6.7+ reports a doing-it-wrong notice for any translation requested
+// before `after_setup_theme`. Record the phase each `__()` call happens in so
+// the suite can assert the plugin translates nothing that early.
+$translation_phase = 'load';
+$early_translations = array();
 if ( ! defined( 'DAY_IN_SECONDS' ) ) { define( 'DAY_IN_SECONDS', 86400 ); }
 
 function plugin_dir_path( $file ) {
@@ -52,7 +58,13 @@ function apply_filters( $hook, $value, ...$args ) {
 	}
 	return $value;
 }
-function __( $text ) { return $text; }
+function __( $text ) {
+	global $translation_phase, $early_translations;
+	if ( 'load' === $translation_phase || 'plugins_loaded' === $translation_phase ) {
+		$early_translations[] = $translation_phase . ': ' . $text;
+	}
+	return $text;
+}
 function wp_get_scheduled_event() { return false; }
 function wp_clear_scheduled_hook() {}
 function wp_schedule_event() {}
@@ -83,9 +95,11 @@ function get_option( $option, $default = false ) {
 
 require dirname( __DIR__, 2 ) . '/functionalities.php';
 
+$translation_phase = 'plugins_loaded';
 foreach ( $hooks['plugins_loaded'] as $callback ) {
 	call_user_func( $callback );
 }
+$translation_phase = 'init';
 foreach ( $hooks['init'] as $callback ) {
 	call_user_func( $callback );
 }
@@ -102,4 +116,12 @@ foreach ( get_included_files() as $file ) {
 }
 sort( $features );
 
-echo json_encode( array( 'features' => $features, 'storage' => $storage, 'hooks' => array_keys( $hooks ), 'detector_contract' => apply_filters( 'functionalities_assumption_detection_enabled', true, 'detect_schema_collision' ) ) );
+echo json_encode(
+	array(
+		'features'           => $features,
+		'storage'            => $storage,
+		'hooks'              => array_keys( $hooks ),
+		'early_translations' => $early_translations,
+		'detector_contract'  => apply_filters( 'functionalities_assumption_detection_enabled', true, 'detect_schema_collision' ),
+	)
+);
