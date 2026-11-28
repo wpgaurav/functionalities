@@ -3,9 +3,9 @@ Contributors: gauravtiwari
 Donate link: https://gauravtiwari.org/donate/
 Tags: performance, security, seo, redirection, cleanup
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,6 +185,12 @@ Before uninstalling, go to the Functionalities dashboard and check **"Delete all
 4. Link Health live scan progress and results
 
 == Changelog ==
+
+= 1.7.1 =
+
+* Fixed: Translations are no longer requested during `plugins_loaded`, which removed the `_load_textdomain_just_in_time` notice on WordPress 6.7 and newer. Module titles and descriptions now resolve when the dashboard renders.
+* Improved: `Module_Registry::get_definitions()` carries structure only, so a frontend request no longer builds 38 translated strings to decide which modules to load. Labels moved to `Module_Registry::get_labels()`.
+* Tested up to WordPress 7.2.
 
 = 1.7.0 =
 
@@ -435,6 +441,9 @@ Before uninstalling, go to the Functionalities dashboard and check **"Delete all
 * Added: Assumption Detection module
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Removes the WordPress 6.7+ early-translation notice and stops the plugin translating module labels on every request. No settings, data, or hooks change.
 
 = 1.6.3 =
 Security and reliability fixes. If you use proxy-header login protection, configure trusted proxy IPs or CIDR ranges before enabling it. Executable snippets require unfiltered_html. Existing private JSON files migrate automatically to guarded storage.

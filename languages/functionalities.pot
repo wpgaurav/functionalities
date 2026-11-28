@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dynamic Functionalities 1.7.0\n"
+"Project-Id-Version: Dynamic Functionalities 1.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/functionalities/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-02T11:27:17+00:00\n"
+"POT-Creation-Date: 2026-11-28T03:16:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: functionalities\n"
 
 #. Plugin Name of the plugin
 #: functionalities.php
-#: includes/admin/class-module-controller.php:278
+#: includes/admin/class-module-controller.php:286
 msgid "Dynamic Functionalities"
 msgstr ""
 
@@ -45,12 +45,12 @@ msgid "Settings"
 msgstr ""
 
 #: functionalities.php:114
-#: includes/admin/class-module-controller.php:353
+#: includes/admin/class-module-controller.php:361
 msgid "Support"
 msgstr ""
 
 #: functionalities.php:115
-#: includes/admin/class-module-controller.php:357
+#: includes/admin/class-module-controller.php:365
 msgid "Report Issues"
 msgstr ""
 
@@ -67,11 +67,11 @@ msgid "Back to modules"
 msgstr ""
 
 #: includes/admin/class-admin-ui.php:128
-#: includes/admin/class-module-controller.php:459
-#: includes/admin/class-module-controller.php:1008
-#: includes/admin/class-module-controller.php:1103
-#: includes/admin/class-module-controller.php:1168
-#: includes/admin/class-module-controller.php:1206
+#: includes/admin/class-module-controller.php:468
+#: includes/admin/class-module-controller.php:1017
+#: includes/admin/class-module-controller.php:1112
+#: includes/admin/class-module-controller.php:1177
+#: includes/admin/class-module-controller.php:1215
 #: includes/admin/trait-admin-settings.php:330
 #: includes/admin/trait-admin-settings.php:404
 #: includes/admin/trait-admin-settings.php:523
@@ -82,7 +82,7 @@ msgid "What This Module Does"
 msgstr ""
 
 #: includes/admin/class-admin-ui.php:143
-#: includes/admin/class-module-controller.php:1210
+#: includes/admin/class-module-controller.php:1219
 #: includes/admin/trait-admin-settings.php:334
 #: includes/admin/trait-admin-settings.php:710
 #: includes/admin/trait-admin-settings.php:884
@@ -209,9 +209,9 @@ msgstr ""
 msgid "Refresh the scan status before continuing."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:100
-#: includes/admin/class-module-controller.php:101
-#: includes/admin/class-module-controller.php:129
+#: includes/admin/class-module-controller.php:108
+#: includes/admin/class-module-controller.php:109
+#: includes/admin/class-module-controller.php:137
 #: includes/admin/class-site-health-controller.php:69
 #: includes/admin/class-site-health-controller.php:142
 #: includes/core/class-wordpress-7-integration.php:55
@@ -219,172 +219,172 @@ msgstr ""
 msgid "Functionalities"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:112
-#: includes/admin/class-module-controller.php:113
+#: includes/admin/class-module-controller.php:120
+#: includes/admin/class-module-controller.php:121
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:176
+#: includes/admin/class-module-controller.php:184
 msgid "Both URLs are required."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:177
+#: includes/admin/class-module-controller.php:185
 msgid "Delete this redirect?"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:178
+#: includes/admin/class-module-controller.php:186
 msgid "Purge the retained 404 log?"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:218
+#: includes/admin/class-module-controller.php:226
 msgid "Running..."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:219
+#: includes/admin/class-module-controller.php:227
 #: includes/admin/trait-admin-settings.php:1865
 msgid "Run Detection Now"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:237
+#: includes/admin/class-module-controller.php:245
 msgid "Insufficient permissions"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:278
+#: includes/admin/class-module-controller.php:286
 msgid "Tools for your content, workflow, performance, and security. Enable only the modules you need."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:293
+#: includes/admin/class-module-controller.php:301
 msgid "Configure"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:296
+#: includes/admin/class-module-controller.php:304
 #: includes/admin/trait-admin-redirect-manager-ui.php:83
 msgid "Active"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:298
+#: includes/admin/class-module-controller.php:306
 msgid "Inactive"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:310
+#: includes/admin/class-module-controller.php:318
 msgid "Data Management"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:320
+#: includes/admin/class-module-controller.php:328
 msgid "Delete all plugin data when uninstalling"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:323
+#: includes/admin/class-module-controller.php:331
 msgid "Removes all options, post metadata, transients, and files created by this plugin. This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:341
+#: includes/admin/class-module-controller.php:349
 msgid "Help & Support"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:344
+#: includes/admin/class-module-controller.php:352
 msgid "Need help with Dynamic Functionalities? Check out these resources:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:349
+#: includes/admin/class-module-controller.php:357
 msgid "Documentation"
 msgstr ""
 
 #. translators: %1$s: Plugin version number, %2$s: Website link
-#: includes/admin/class-module-controller.php:364
+#: includes/admin/class-module-controller.php:372
 #, php-format
 msgid "Dynamic Functionalities v%1$s | Visit %2$s for more information."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:424
+#: includes/admin/class-module-controller.php:433
 msgid "Enable rel=\"nofollow\" for all external links"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:436
+#: includes/admin/class-module-controller.php:445
 msgid "One per line. Supports full URLs (https://example.com/page), domains (example.com), or partial matches (e.g., /partner/)."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:445
+#: includes/admin/class-module-controller.php:454
 msgid "Control how external and internal links are handled across your site."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:469
-#: includes/admin/class-module-controller.php:1026
-#: includes/admin/class-module-controller.php:1142
-#: includes/admin/class-module-controller.php:1182
-#: includes/admin/class-module-controller.php:1220
+#: includes/admin/class-module-controller.php:478
+#: includes/admin/class-module-controller.php:1035
+#: includes/admin/class-module-controller.php:1151
+#: includes/admin/class-module-controller.php:1191
+#: includes/admin/class-module-controller.php:1229
 msgid "Developer Hooks"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:484
+#: includes/admin/class-module-controller.php:493
 msgid "Adds target=\"_blank\" and rel=\"noopener\" to external links"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:496
+#: includes/admin/class-module-controller.php:505
 msgid "Adds target=\"_blank\" to same-domain links (see exceptions)"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:508
+#: includes/admin/class-module-controller.php:517
 msgid "One domain per line. Matching hosts will NOT be forced to open in a new tab when internal option is enabled."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:528
+#: includes/admin/class-module-controller.php:537
 msgid "JSON preset path or URL"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:530
+#: includes/admin/class-module-controller.php:539
 msgid "Browse..."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:533
+#: includes/admin/class-module-controller.php:542
 msgid "Create JSON"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:538
+#: includes/admin/class-module-controller.php:547
 msgid "Enter a local file path or external URL to a JSON file containing exception URLs."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:541
+#: includes/admin/class-module-controller.php:550
 msgid "Format: {\"urls\": [\"https://example.com\", \"https://another.com\"]}"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:546
+#: includes/admin/class-module-controller.php:555
 msgid "Theme JSON Detected:"
 msgstr ""
 
 #. translators: %s: theme name
-#: includes/admin/class-module-controller.php:552
+#: includes/admin/class-module-controller.php:561
 #, php-format
 msgid "✓ Your active theme (%s) has an exception-urls.json file. It will be loaded automatically if no custom path is set."
 msgstr ""
 
 #. translators: %s: parent theme name
-#: includes/admin/class-module-controller.php:564
+#: includes/admin/class-module-controller.php:573
 #, php-format
 msgid "✓ Parent theme (%s) has an exception-urls.json file."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:574
+#: includes/admin/class-module-controller.php:583
 msgid "Tip:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:575
+#: includes/admin/class-module-controller.php:584
 msgid "You can place an exception-urls.json file in your active theme's root folder and it will be loaded automatically without entering a path here."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:580
+#: includes/admin/class-module-controller.php:589
 msgid "⚠️ Security Warning:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:582
+#: includes/admin/class-module-controller.php:591
 msgid "If using an external URL, ensure you trust the source completely. Malicious JSON files could add unwanted domains to your exception list, potentially allowing spam links to pass through without nofollow."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:585
+#: includes/admin/class-module-controller.php:594
 msgid "For security, prefer local JSON files within your WordPress installation over external URLs."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:591
+#: includes/admin/class-module-controller.php:600
 #: includes/admin/trait-admin-settings.php:338
 #: includes/admin/trait-admin-settings.php:339
 #: includes/admin/trait-admin-settings.php:414
@@ -407,28 +407,28 @@ msgstr ""
 msgid "Filter:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:591
+#: includes/admin/class-module-controller.php:600
 msgid "change where the preset file is read from"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:600
+#: includes/admin/class-module-controller.php:609
 msgid "Create Exception URLs JSON File"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:601
+#: includes/admin/class-module-controller.php:610
 msgid "This will create a new exception-urls.json file in your active theme directory."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:603
+#: includes/admin/class-module-controller.php:612
 msgid "Edit the JSON above, then click \"Create File\" to save it to your theme."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:605
-#: includes/admin/class-module-controller.php:689
+#: includes/admin/class-module-controller.php:614
+#: includes/admin/class-module-controller.php:698
 msgid "Create File"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:606
+#: includes/admin/class-module-controller.php:615
 #: includes/admin/trait-admin-components-ui.php:370
 #: includes/admin/trait-admin-components-ui.php:433
 #: includes/admin/trait-admin-fonts-ui.php:398
@@ -440,226 +440,226 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:619
+#: includes/admin/class-module-controller.php:628
 msgid "Select JSON File"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:620
+#: includes/admin/class-module-controller.php:629
 #: includes/admin/trait-admin-fonts-ui.php:633
 msgid "Use this file"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:657
+#: includes/admin/class-module-controller.php:666
 msgid "Invalid JSON format. Please check your syntax."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:661
+#: includes/admin/class-module-controller.php:670
 #: includes/admin/trait-admin-task-manager-ui.php:257
 msgid "Creating..."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:686
-#: includes/admin/class-module-controller.php:975
+#: includes/admin/class-module-controller.php:695
+#: includes/admin/class-module-controller.php:984
 msgid "An error occurred."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:742
+#: includes/admin/class-module-controller.php:751
 msgid "Enable developer filters for exception customization"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:745
+#: includes/admin/class-module-controller.php:754
 msgid "Available filters: functionalities_exception_domains, functionalities_exception_urls"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:749
+#: includes/admin/class-module-controller.php:758
 msgid "Code Snippets (copy to your theme's functions.php or a custom plugin)"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:753
+#: includes/admin/class-module-controller.php:762
 msgid "Add Exception Domains"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:756
+#: includes/admin/class-module-controller.php:765
 msgid "Add trusted domains that should never get nofollow:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:772
-#: includes/admin/class-module-controller.php:797
-#: includes/admin/class-module-controller.php:832
-#: includes/admin/class-module-controller.php:859
+#: includes/admin/class-module-controller.php:781
+#: includes/admin/class-module-controller.php:806
+#: includes/admin/class-module-controller.php:841
+#: includes/admin/class-module-controller.php:868
 msgid "Copy Code"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:778
+#: includes/admin/class-module-controller.php:787
 msgid "Add Exception URLs"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:781
+#: includes/admin/class-module-controller.php:790
 msgid "Add specific URLs (with wildcards) that should never get nofollow:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:803
+#: includes/admin/class-module-controller.php:812
 msgid "Dynamic Exceptions (e.g., based on user role)"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:806
+#: includes/admin/class-module-controller.php:815
 msgid "Add exceptions dynamically based on conditions:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:838
+#: includes/admin/class-module-controller.php:847
 msgid "Custom JSON File Path"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:841
+#: includes/admin/class-module-controller.php:850
 msgid "Override the JSON file path programmatically:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:876
-#: includes/admin/class-module-controller.php:890
+#: includes/admin/class-module-controller.php:885
+#: includes/admin/class-module-controller.php:899
 #: includes/admin/trait-admin-task-manager-ui.php:321
 #: includes/admin/trait-admin-task-manager-ui.php:965
 msgid "Copied!"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:910
+#: includes/admin/class-module-controller.php:919
 msgid "Bulk add nofollow to a specific URL across all posts in the database. Use with caution!"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:914
-#: includes/admin/class-module-controller.php:942
+#: includes/admin/class-module-controller.php:923
+#: includes/admin/class-module-controller.php:951
 msgid "Update Database"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:925
+#: includes/admin/class-module-controller.php:934
 msgid "Please enter a URL."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:929
+#: includes/admin/class-module-controller.php:938
 msgid "This will update all posts containing this URL. Are you sure?"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:933
-#: includes/admin/class-module-controller.php:934
+#: includes/admin/class-module-controller.php:942
+#: includes/admin/class-module-controller.php:943
 msgid "Processing..."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:972
+#: includes/admin/class-module-controller.php:981
 msgid "Done."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:994
+#: includes/admin/class-module-controller.php:1003
 msgid "Remove Gutenberg block-specific CSS classes from your frontend HTML for cleaner markup."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1013
+#: includes/admin/class-module-controller.php:1022
 msgid "from h1-h6 elements"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1014
+#: includes/admin/class-module-controller.php:1023
 msgid "from ul/ol elements"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1015
+#: includes/admin/class-module-controller.php:1024
 msgid "from figure/div elements"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1017
+#: includes/admin/class-module-controller.php:1026
 msgid "Classes Removed"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1036
+#: includes/admin/class-module-controller.php:1045
 msgid "Remove class \"wp-block-heading\" from headings (h1–h6)"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1041
+#: includes/admin/class-module-controller.php:1050
 msgid "Remove class \"wp-block-list\" from ul/ol"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1046
+#: includes/admin/class-module-controller.php:1055
 msgid "Remove class \".wp-block-image\" from frontend"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1053
+#: includes/admin/class-module-controller.php:1062
 msgid "Limit editor link suggestions to selected post types"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1089
+#: includes/admin/class-module-controller.php:1098
 msgid "Add copyright metadata, Dublin Core (DCMI) tags, and per-post licensing options. Works standalone or integrates with major SEO plugins."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1116
+#: includes/admin/class-module-controller.php:1125
 #: includes/admin/trait-admin-settings.php:1223
 msgid "Detected:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1117
+#: includes/admin/class-module-controller.php:1126
 msgid "Copyright data will be added to your SEO plugin's existing schema output."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1119
+#: includes/admin/class-module-controller.php:1128
 msgid "Standalone Mode"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1120
+#: includes/admin/class-module-controller.php:1129
 msgid "No SEO plugin detected. Complete Article schema with copyright will be output independently."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1122
+#: includes/admin/class-module-controller.php:1131
 msgid "Schema.org Support"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1131
+#: includes/admin/class-module-controller.php:1140
 msgid "or Standalone"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1133
+#: includes/admin/class-module-controller.php:1142
 msgid "Compatible SEO Plugins"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1154
+#: includes/admin/class-module-controller.php:1163
 msgid "Detect structural regressions when posts are updated. This module compares each post against its own historical baseline."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1172
+#: includes/admin/class-module-controller.php:1181
 msgid "Philosophy"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1194
+#: includes/admin/class-module-controller.php:1203
 msgid "Detects when technical assumptions stop being true. This module notices changes, not problems."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1248
-#: includes/admin/class-module-controller.php:1412
+#: includes/admin/class-module-controller.php:1257
+#: includes/admin/class-module-controller.php:1421
 msgid "No assumption changes detected. All monitored items are consistent."
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1270
+#: includes/admin/class-module-controller.php:1279
 msgid "Where:"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1284
+#: includes/admin/class-module-controller.php:1293
 msgid "Why it matters:"
 msgstr ""
 
 #. translators: %s: human-readable time difference
-#: includes/admin/class-module-controller.php:1295
+#: includes/admin/class-module-controller.php:1304
 #, php-format
 msgid "Detected %s ago"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1303
+#: includes/admin/class-module-controller.php:1312
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1306
+#: includes/admin/class-module-controller.php:1315
 msgid "Snooze 7 days"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1309
+#: includes/admin/class-module-controller.php:1318
 msgid "Ignore permanently"
 msgstr ""
 
-#: includes/admin/class-module-controller.php:1444
+#: includes/admin/class-module-controller.php:1453
 #: includes/admin/trait-admin-fonts-ui.php:379
 #: includes/admin/trait-admin-fonts-ui.php:386
 #: includes/admin/trait-admin-fonts-ui.php:469
@@ -1853,7 +1853,7 @@ msgid "To"
 msgstr ""
 
 #: includes/admin/trait-admin-redirect-manager-ui.php:131
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Hits"
 msgstr ""
 
@@ -1922,7 +1922,7 @@ msgid "Count"
 msgstr ""
 
 #: includes/admin/trait-admin-redirect-manager-ui.php:175
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Last seen"
 msgstr ""
 
@@ -1940,7 +1940,7 @@ msgstr ""
 
 #: includes/admin/trait-admin-redirect-manager-ui.php:182
 #: includes/core/class-wordpress-7-integration.php:156
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Create redirect"
 msgstr ""
 
@@ -2113,7 +2113,7 @@ msgid "Enter additional CSS classes to remove from content output (one per line)
 msgstr ""
 
 #: includes/admin/trait-admin-settings.php:320
-#: includes/core/class-module-registry.php:49
+#: includes/core/class-module-registry.php:138
 msgid "Editor Link Suggestions"
 msgstr ""
 
@@ -2219,7 +2219,7 @@ msgid "Footer Snippets"
 msgstr ""
 
 #: includes/admin/trait-admin-settings.php:512
-#: includes/core/class-module-registry.php:42
+#: includes/core/class-module-registry.php:110
 msgid "Schema Settings"
 msgstr ""
 
@@ -2336,7 +2336,7 @@ msgid "Add BreadcrumbList JSON-LD to singular pages"
 msgstr ""
 
 #: includes/admin/trait-admin-settings.php:695
-#: includes/core/class-module-registry.php:47
+#: includes/core/class-module-registry.php:130
 msgid "Components"
 msgstr ""
 
@@ -2380,7 +2380,7 @@ msgid "Component list"
 msgstr ""
 
 #: includes/admin/trait-admin-settings.php:778
-#: includes/core/class-module-registry.php:37
+#: includes/core/class-module-registry.php:90
 msgid "Performance & Cleanup"
 msgstr ""
 
@@ -3795,7 +3795,7 @@ msgid "Pending"
 msgstr ""
 
 #: includes/admin/trait-admin-task-manager-ui.php:441
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Completed"
 msgstr ""
 
@@ -3849,17 +3849,17 @@ msgid "Edit Task"
 msgstr ""
 
 #: includes/admin/trait-admin-task-manager-ui.php:552
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Task"
 msgstr ""
 
 #: includes/admin/trait-admin-task-manager-ui.php:556
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Notes"
 msgstr ""
 
 #: includes/admin/trait-admin-task-manager-ui.php:560
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Priority"
 msgstr ""
 
@@ -3880,7 +3880,7 @@ msgid "!3 - Low"
 msgstr ""
 
 #: includes/admin/trait-admin-task-manager-ui.php:569
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Tags"
 msgstr ""
 
@@ -4037,7 +4037,7 @@ msgid "%1$d–%2$d of %3$d results · 50 per page"
 msgstr ""
 
 #: includes/admin/trait-admin-utilities-ui.php:305
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Source"
 msgstr ""
 
@@ -4271,142 +4271,142 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: includes/core/class-module-registry.php:33
+#: includes/core/class-module-registry.php:74
 msgid "Content Tools"
 msgstr ""
 
-#: includes/core/class-module-registry.php:33
+#: includes/core/class-module-registry.php:75
 msgid "Duplicate posts and pages into safe, editable drafts."
 msgstr ""
 
-#: includes/core/class-module-registry.php:34
+#: includes/core/class-module-registry.php:78
 msgid "Link Health"
 msgstr ""
 
-#: includes/core/class-module-registry.php:34
+#: includes/core/class-module-registry.php:79
 msgid "Find broken links with resumable, bounded scans."
 msgstr ""
 
-#: includes/core/class-module-registry.php:35
+#: includes/core/class-module-registry.php:82
 #: includes/features/class-site-activity.php:332
 msgid "Site Activity"
 msgstr ""
 
-#: includes/core/class-module-registry.php:35
+#: includes/core/class-module-registry.php:83
 msgid "Review a private, bounded history of site changes."
 msgstr ""
 
-#: includes/core/class-module-registry.php:36
+#: includes/core/class-module-registry.php:86
 msgid "Task Manager"
 msgstr ""
 
-#: includes/core/class-module-registry.php:36
+#: includes/core/class-module-registry.php:87
 msgid "File-based project task management with JSON storage."
 msgstr ""
 
-#: includes/core/class-module-registry.php:37
+#: includes/core/class-module-registry.php:91
 msgid "Disable bloat, emojis, embeds, heartbeat, and more."
 msgstr ""
 
-#: includes/core/class-module-registry.php:38
+#: includes/core/class-module-registry.php:94
 msgid "Header & Footer"
 msgstr ""
 
-#: includes/core/class-module-registry.php:38
+#: includes/core/class-module-registry.php:95
 msgid "Add GA4, custom header and footer code."
 msgstr ""
 
-#: includes/core/class-module-registry.php:39
+#: includes/core/class-module-registry.php:98
 msgid "Link Management"
 msgstr ""
 
-#: includes/core/class-module-registry.php:39
+#: includes/core/class-module-registry.php:99
 msgid "Control nofollow, new tabs, and link behavior."
 msgstr ""
 
-#: includes/core/class-module-registry.php:40
+#: includes/core/class-module-registry.php:102
 msgid "Redirect Manager"
 msgstr ""
 
-#: includes/core/class-module-registry.php:40
+#: includes/core/class-module-registry.php:103
 msgid "Create and manage 301/302 URL redirects."
 msgstr ""
 
-#: includes/core/class-module-registry.php:41
+#: includes/core/class-module-registry.php:106
 msgid "Block Cleanup"
 msgstr ""
 
-#: includes/core/class-module-registry.php:41
+#: includes/core/class-module-registry.php:107
 msgid "Strip block classes from frontend output."
 msgstr ""
 
-#: includes/core/class-module-registry.php:42
+#: includes/core/class-module-registry.php:111
 msgid "Add microdata to key areas and content."
 msgstr ""
 
-#: includes/core/class-module-registry.php:43
+#: includes/core/class-module-registry.php:114
 #: includes/features/class-content-regression.php:1301
 #: includes/features/class-content-regression.php:1380
 msgid "Content Integrity"
 msgstr ""
 
-#: includes/core/class-module-registry.php:43
+#: includes/core/class-module-registry.php:115
 msgid "Detect structural regressions when posts are updated."
 msgstr ""
 
-#: includes/core/class-module-registry.php:44
+#: includes/core/class-module-registry.php:118
 msgid "Assumption Detection"
 msgstr ""
 
-#: includes/core/class-module-registry.php:44
+#: includes/core/class-module-registry.php:119
 msgid "Notice when implicit site assumptions stop being true."
 msgstr ""
 
-#: includes/core/class-module-registry.php:45
+#: includes/core/class-module-registry.php:122
 msgid "Login Security"
 msgstr ""
 
-#: includes/core/class-module-registry.php:45
+#: includes/core/class-module-registry.php:123
 msgid "Limit login attempts, customize login page, block XML-RPC."
 msgstr ""
 
-#: includes/core/class-module-registry.php:46
+#: includes/core/class-module-registry.php:126
 msgid "Meta & Copyright"
 msgstr ""
 
-#: includes/core/class-module-registry.php:46
+#: includes/core/class-module-registry.php:127
 msgid "Copyright, Dublin Core, licensing, and SEO plugin integration."
 msgstr ""
 
-#: includes/core/class-module-registry.php:47
+#: includes/core/class-module-registry.php:131
 msgid "Define reusable CSS components."
 msgstr ""
 
-#: includes/core/class-module-registry.php:48
+#: includes/core/class-module-registry.php:134
 msgid "Fonts"
 msgstr ""
 
-#: includes/core/class-module-registry.php:48
+#: includes/core/class-module-registry.php:135
 msgid "Register custom font families."
 msgstr ""
 
-#: includes/core/class-module-registry.php:49
+#: includes/core/class-module-registry.php:139
 msgid "Limit link suggestions to selected post types."
 msgstr ""
 
-#: includes/core/class-module-registry.php:50
+#: includes/core/class-module-registry.php:142
 msgid "SVG Icons"
 msgstr ""
 
-#: includes/core/class-module-registry.php:50
+#: includes/core/class-module-registry.php:143
 msgid "Upload custom SVG icons and insert them inline in the block editor."
 msgstr ""
 
-#: includes/core/class-module-registry.php:51
+#: includes/core/class-module-registry.php:146
 msgid "Progressive Web App"
 msgstr ""
 
-#: includes/core/class-module-registry.php:51
+#: includes/core/class-module-registry.php:147
 msgid "Make your site installable and work offline."
 msgstr ""
 
@@ -4459,7 +4459,7 @@ msgid "Creates a validated redirect in the Redirect Manager."
 msgstr ""
 
 #: includes/core/class-wordpress-7-integration.php:189
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Create task"
 msgstr ""
 
@@ -4483,76 +4483,76 @@ msgstr ""
 msgid "Uses the WordPress AI Client to explain one Assumption Detection or Content Integrity finding. This requires explicit opt-in and a configured provider."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:412
+#: includes/core/class-wordpress-7-integration.php:413
 msgid "Assumption Detection is disabled."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:427
+#: includes/core/class-wordpress-7-integration.php:428
 msgid "The post could not be found."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:430
+#: includes/core/class-wordpress-7-integration.php:431
 msgid "Content Integrity is disabled."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:444
-#: includes/core/class-wordpress-7-integration.php:468
+#: includes/core/class-wordpress-7-integration.php:445
+#: includes/core/class-wordpress-7-integration.php:469
 msgid "Redirect Manager is disabled."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:476
+#: includes/core/class-wordpress-7-integration.php:477
 msgid "The redirect could not be created."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:487
+#: includes/core/class-wordpress-7-integration.php:488
 msgid "Task Manager is disabled."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:495
+#: includes/core/class-wordpress-7-integration.php:496
 msgid "The task could not be created."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:508
+#: includes/core/class-wordpress-7-integration.php:509
 msgid "Unknown module."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:528
+#: includes/core/class-wordpress-7-integration.php:529
 msgid "AI explanations are disabled. Enable them in Functionalities settings first."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:531
+#: includes/core/class-wordpress-7-integration.php:532
 msgid "The WordPress AI Client is not available in this environment."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:542
+#: includes/core/class-wordpress-7-integration.php:543
 msgid "No configured AI provider supports text generation."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:716
+#: includes/core/class-wordpress-7-integration.php:717
 msgid "Loading…"
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:717
+#: includes/core/class-wordpress-7-integration.php:718
 msgid "This view could not be loaded. The full interface is available below."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:718
+#: includes/core/class-wordpress-7-integration.php:719
 msgid "Saved."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:776
+#: includes/core/class-wordpress-7-integration.php:777
 msgid "AI explanations"
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:777
+#: includes/core/class-wordpress-7-integration.php:778
 msgid "Assumption Detection and Content Integrity can explain a finding in plain language using your configured WordPress AI provider."
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:780
+#: includes/core/class-wordpress-7-integration.php:781
 msgid "Allow AI explanations for individual findings"
 msgstr ""
 
-#: includes/core/class-wordpress-7-integration.php:782
+#: includes/core/class-wordpress-7-integration.php:783
 msgid "Off by default. When enabled, only the finding you explicitly ask to explain is sent through the configured WordPress AI provider."
 msgstr ""
 
@@ -5589,100 +5589,99 @@ msgstr ""
 msgid "Imported %d draft posts."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Source path"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Example: /old-page"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Destination URL"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Redirect code"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Add redirect"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Redirect created."
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Project"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Add task"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Task created."
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Create a project in the classic interface below before adding tasks here."
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Finding to explain"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Paste only the warning you want to send to the configured AI provider."
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Explain a finding"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Explain with AI"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Destination"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Code"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Enabled"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Created"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Missing path"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Requests"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Referrer"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Redirects"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "404 activity"
 msgstr ""
 
-#: assets/js/wp7-admin.js:160
+#: assets/js/wp7-admin.js:1
 msgid "Tasks"
 msgstr ""
 

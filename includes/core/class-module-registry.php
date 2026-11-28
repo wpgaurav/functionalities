@@ -26,29 +26,141 @@ class Module_Registry {
 	/**
 	 * Return all registered modules in dashboard order.
 	 *
+	 * Structural only: no translated strings. The registry runs at
+	 * `plugins_loaded`, before `after_setup_theme`, so a `__()` call here
+	 * would trigger just-in-time textdomain loading and WordPress 6.7's
+	 * `_load_textdomain_just_in_time` notice. Labels live in
+	 * {@see self::get_labels()} and are translated only when rendered.
+	 *
 	 * @return array
 	 */
 	public static function get_definitions(): array {
 		return array(
-			'content-tools'        => self::definition( __( 'Content Tools', 'functionalities' ), __( 'Duplicate posts and pages into safe, editable drafts.', 'functionalities' ), 'dashicons-admin-page', 'Content_Tools' ),
-			'link-health'          => self::definition( __( 'Link Health', 'functionalities' ), __( 'Find broken links with resumable, bounded scans.', 'functionalities' ), 'dashicons-admin-links', 'Link_Health', true ),
-			'site-activity'        => self::definition( __( 'Site Activity', 'functionalities' ), __( 'Review a private, bounded history of site changes.', 'functionalities' ), 'dashicons-list-view', 'Site_Activity', true ),
-			'task-manager'         => self::definition( __( 'Task Manager', 'functionalities' ), __( 'File-based project task management with JSON storage.', 'functionalities' ), 'dashicons-yes-alt', 'Task_Manager', true ),
-			'misc'                 => self::definition( __( 'Performance & Cleanup', 'functionalities' ), __( 'Disable bloat, emojis, embeds, heartbeat, and more.', 'functionalities' ), 'dashicons-performance', 'Misc' ),
-			'snippets'             => self::definition( __( 'Header & Footer', 'functionalities' ), __( 'Add GA4, custom header and footer code.', 'functionalities' ), 'dashicons-editor-code', 'Snippets' ),
-			'link-management'      => self::definition( __( 'Link Management', 'functionalities' ), __( 'Control nofollow, new tabs, and link behavior.', 'functionalities' ), 'dashicons-admin-links', 'Link_Management' ),
-			'redirect-manager'     => self::definition( __( 'Redirect Manager', 'functionalities' ), __( 'Create and manage 301/302 URL redirects.', 'functionalities' ), 'dashicons-randomize', 'Redirect_Manager', true ),
-			'block-cleanup'        => self::definition( __( 'Block Cleanup', 'functionalities' ), __( 'Strip block classes from frontend output.', 'functionalities' ), 'dashicons-block-default', 'Block_Cleanup' ),
-			'schema'               => self::definition( __( 'Schema Settings', 'functionalities' ), __( 'Add microdata to key areas and content.', 'functionalities' ), 'dashicons-networking', 'Schema' ),
-			'content-regression'   => self::definition( __( 'Content Integrity', 'functionalities' ), __( 'Detect structural regressions when posts are updated.', 'functionalities' ), 'dashicons-shield', 'Content_Regression' ),
-			'assumption-detection' => self::definition( __( 'Assumption Detection', 'functionalities' ), __( 'Notice when implicit site assumptions stop being true.', 'functionalities' ), 'dashicons-visibility', 'Assumption_Detection' ),
-			'login-security'       => self::definition( __( 'Login Security', 'functionalities' ), __( 'Limit login attempts, customize login page, block XML-RPC.', 'functionalities' ), 'dashicons-lock', 'Login_Security' ),
-			'meta'                 => self::definition( __( 'Meta & Copyright', 'functionalities' ), __( 'Copyright, Dublin Core, licensing, and SEO plugin integration.', 'functionalities' ), 'dashicons-media-text', 'Meta' ),
-			'components'           => self::definition( __( 'Components', 'functionalities' ), __( 'Define reusable CSS components.', 'functionalities' ), 'dashicons-layout', 'Components' ),
-			'fonts'                => self::definition( __( 'Fonts', 'functionalities' ), __( 'Register custom font families.', 'functionalities' ), 'dashicons-editor-textcolor', 'Fonts' ),
-			'editor-links'         => self::definition( __( 'Editor Link Suggestions', 'functionalities' ), __( 'Limit link suggestions to selected post types.', 'functionalities' ), 'dashicons-editor-unlink', 'Editor_Links' ),
-			'svg-icons'            => self::definition( __( 'SVG Icons', 'functionalities' ), __( 'Upload custom SVG icons and insert them inline in the block editor.', 'functionalities' ), 'dashicons-flag', 'SVG_Icons', true ),
-			'pwa'                  => self::definition( __( 'Progressive Web App', 'functionalities' ), __( 'Make your site installable and work offline.', 'functionalities' ), 'dashicons-smartphone', 'PWA' ),
+			'content-tools'        => self::definition( 'dashicons-admin-page', 'Content_Tools' ),
+			'link-health'          => self::definition( 'dashicons-admin-links', 'Link_Health', true ),
+			'site-activity'        => self::definition( 'dashicons-list-view', 'Site_Activity', true ),
+			'task-manager'         => self::definition( 'dashicons-yes-alt', 'Task_Manager', true ),
+			'misc'                 => self::definition( 'dashicons-performance', 'Misc' ),
+			'snippets'             => self::definition( 'dashicons-editor-code', 'Snippets' ),
+			'link-management'      => self::definition( 'dashicons-admin-links', 'Link_Management' ),
+			'redirect-manager'     => self::definition( 'dashicons-randomize', 'Redirect_Manager', true ),
+			'block-cleanup'        => self::definition( 'dashicons-block-default', 'Block_Cleanup' ),
+			'schema'               => self::definition( 'dashicons-networking', 'Schema' ),
+			'content-regression'   => self::definition( 'dashicons-shield', 'Content_Regression' ),
+			'assumption-detection' => self::definition( 'dashicons-visibility', 'Assumption_Detection' ),
+			'login-security'       => self::definition( 'dashicons-lock', 'Login_Security' ),
+			'meta'                 => self::definition( 'dashicons-media-text', 'Meta' ),
+			'components'           => self::definition( 'dashicons-layout', 'Components' ),
+			'fonts'                => self::definition( 'dashicons-editor-textcolor', 'Fonts' ),
+			'editor-links'         => self::definition( 'dashicons-editor-unlink', 'Editor_Links' ),
+			'svg-icons'            => self::definition( 'dashicons-flag', 'SVG_Icons', true ),
+			'pwa'                  => self::definition( 'dashicons-smartphone', 'PWA' ),
+		);
+	}
+
+	/**
+	 * Return translated module labels keyed by slug.
+	 *
+	 * Call this only while rendering or responding to a request, never during
+	 * `plugins_loaded`. Translating earlier than `after_setup_theme` trips
+	 * WordPress's just-in-time textdomain notice.
+	 *
+	 * @since 1.7.1
+	 * @return array<string, array{title: string, description: string}>
+	 */
+	public static function get_labels(): array {
+		return array(
+			'content-tools'        => array(
+				'title'       => __( 'Content Tools', 'functionalities' ),
+				'description' => __( 'Duplicate posts and pages into safe, editable drafts.', 'functionalities' ),
+			),
+			'link-health'          => array(
+				'title'       => __( 'Link Health', 'functionalities' ),
+				'description' => __( 'Find broken links with resumable, bounded scans.', 'functionalities' ),
+			),
+			'site-activity'        => array(
+				'title'       => __( 'Site Activity', 'functionalities' ),
+				'description' => __( 'Review a private, bounded history of site changes.', 'functionalities' ),
+			),
+			'task-manager'         => array(
+				'title'       => __( 'Task Manager', 'functionalities' ),
+				'description' => __( 'File-based project task management with JSON storage.', 'functionalities' ),
+			),
+			'misc'                 => array(
+				'title'       => __( 'Performance & Cleanup', 'functionalities' ),
+				'description' => __( 'Disable bloat, emojis, embeds, heartbeat, and more.', 'functionalities' ),
+			),
+			'snippets'             => array(
+				'title'       => __( 'Header & Footer', 'functionalities' ),
+				'description' => __( 'Add GA4, custom header and footer code.', 'functionalities' ),
+			),
+			'link-management'      => array(
+				'title'       => __( 'Link Management', 'functionalities' ),
+				'description' => __( 'Control nofollow, new tabs, and link behavior.', 'functionalities' ),
+			),
+			'redirect-manager'     => array(
+				'title'       => __( 'Redirect Manager', 'functionalities' ),
+				'description' => __( 'Create and manage 301/302 URL redirects.', 'functionalities' ),
+			),
+			'block-cleanup'        => array(
+				'title'       => __( 'Block Cleanup', 'functionalities' ),
+				'description' => __( 'Strip block classes from frontend output.', 'functionalities' ),
+			),
+			'schema'               => array(
+				'title'       => __( 'Schema Settings', 'functionalities' ),
+				'description' => __( 'Add microdata to key areas and content.', 'functionalities' ),
+			),
+			'content-regression'   => array(
+				'title'       => __( 'Content Integrity', 'functionalities' ),
+				'description' => __( 'Detect structural regressions when posts are updated.', 'functionalities' ),
+			),
+			'assumption-detection' => array(
+				'title'       => __( 'Assumption Detection', 'functionalities' ),
+				'description' => __( 'Notice when implicit site assumptions stop being true.', 'functionalities' ),
+			),
+			'login-security'       => array(
+				'title'       => __( 'Login Security', 'functionalities' ),
+				'description' => __( 'Limit login attempts, customize login page, block XML-RPC.', 'functionalities' ),
+			),
+			'meta'                 => array(
+				'title'       => __( 'Meta & Copyright', 'functionalities' ),
+				'description' => __( 'Copyright, Dublin Core, licensing, and SEO plugin integration.', 'functionalities' ),
+			),
+			'components'           => array(
+				'title'       => __( 'Components', 'functionalities' ),
+				'description' => __( 'Define reusable CSS components.', 'functionalities' ),
+			),
+			'fonts'                => array(
+				'title'       => __( 'Fonts', 'functionalities' ),
+				'description' => __( 'Register custom font families.', 'functionalities' ),
+			),
+			'editor-links'         => array(
+				'title'       => __( 'Editor Link Suggestions', 'functionalities' ),
+				'description' => __( 'Limit link suggestions to selected post types.', 'functionalities' ),
+			),
+			'svg-icons'            => array(
+				'title'       => __( 'SVG Icons', 'functionalities' ),
+				'description' => __( 'Upload custom SVG icons and insert them inline in the block editor.', 'functionalities' ),
+			),
+			'pwa'                  => array(
+				'title'       => __( 'Progressive Web App', 'functionalities' ),
+				'description' => __( 'Make your site installable and work offline.', 'functionalities' ),
+			),
+		);
+	}
+
+	/**
+	 * Return one module's translated labels.
+	 *
+	 * @since 1.7.1
+	 * @param string $slug Module slug.
+	 * @return array{title: string, description: string}
+	 */
+	public static function get_label( string $slug ): array {
+		$labels = self::get_labels();
+		return isset( $labels[ $slug ] ) ? $labels[ $slug ] : array(
+			'title'       => $slug,
+			'description' => '',
 		);
 	}
 
@@ -59,10 +171,11 @@ class Module_Registry {
 	 */
 	public static function get_admin_modules(): array {
 		$modules = array();
+		$labels  = self::get_labels();
 		foreach ( self::get_definitions() as $slug => $definition ) {
 			$modules[ $slug ] = array(
-				'title'       => $definition['title'],
-				'description' => $definition['description'],
+				'title'       => isset( $labels[ $slug ]['title'] ) ? $labels[ $slug ]['title'] : $slug,
+				'description' => isset( $labels[ $slug ]['description'] ) ? $labels[ $slug ]['description'] : '',
 				'icon'        => $definition['icon'],
 				'custom_page' => $definition['custom_page'],
 				'controller'  => $definition['controller'],
@@ -192,11 +305,9 @@ class Module_Registry {
 	 * @param bool   $custom_page Whether the module has a custom admin page.
 	 * @return array
 	 */
-	private static function definition( string $title, string $description, string $icon, string $class_name, bool $custom_page = false ): array {
+	private static function definition( string $icon, string $class_name, bool $custom_page = false ): array {
 		$slug = strtolower( str_replace( '_', '-', $class_name ) );
 		return array(
-			'title'           => $title,
-			'description'     => $description,
 			'icon'            => $icon,
 			'class'           => '\\Functionalities\\Features\\' . $class_name,
 			'option'          => 'functionalities_' . str_replace( '-', '_', $slug ),

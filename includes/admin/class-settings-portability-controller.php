@@ -68,7 +68,7 @@ class Settings_Portability_Controller {
 	 * @return void
 	 */
 	public static function render_panel(): void {
-		$modules = \Functionalities\Core\Module_Registry::get_definitions();
+		$modules = \Functionalities\Core\Module_Registry::get_labels();
 		?>
 		<section class="functionalities-tools" data-functionalities-tools>
 			<h2><?php \esc_html_e( 'Settings Portability & Diagnostics', 'functionalities' ); ?></h2>

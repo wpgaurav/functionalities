@@ -19,11 +19,14 @@ phpunit.xml*
 phpcs.xml*
 phpstan.neon
 
-# Build tools
+# Build tools. /build is wp-scripts' output directory; assets/js/ holds the
+# copies the plugin actually loads, so the raw output must never ship.
+/build
 /build.sh
 /bin
 /package.json
 /package-lock.json
+/webpack.config.js
 /composer.json
 /composer.lock
 
