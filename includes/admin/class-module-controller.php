@@ -371,7 +371,7 @@ class Module_Controller {
 						/* translators: %1$s: Plugin version number, %2$s: Website link */
 						\esc_html__( 'Dynamic Functionalities v%1$s | Visit %2$s for more information.', 'functionalities' ),
 						\esc_html( FUNCTIONALITIES_VERSION ),
-						'<a href="https://functionalities.dev" target="_blank" rel="noopener">functionalities.dev</a>'
+						'<a href="https://gauravtiwari.org/product/functionalities/" target="_blank" rel="noopener">gauravtiwari.org</a>'
 					);
 					?>
 				</p>

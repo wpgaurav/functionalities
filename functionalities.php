@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Dynamic Functionalities
- * Plugin URI:        https://functionalities.dev
+ * Plugin URI:        https://gauravtiwari.org/product/functionalities/
  * Description:       All-in-one WordPress optimization toolkit. 19 modules for performance, security, SEO, and content management.
  * Version:           1.7.1
  * Author:            Gaurav Tiwari
